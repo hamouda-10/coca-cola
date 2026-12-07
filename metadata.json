@@ -1,0 +1,6 @@
+{
+  "name": "نوكتورن — قهوة كولد برو فاخرة",
+  "description": "متجر نوكتورن للقهوة الباردة المخمّرة ببطء في مصر — تشكيلة فاخرة من عبوات الكولد برو بنكهات الليل والكراميل والفانيليا مع خيارات دفع محلية مصرية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

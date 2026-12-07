@@ -1,0 +1,518 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-ruqaa: "Aref Ruqaa", Georgia, serif;
+    --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #04070e;
+    color: #e2e8ef;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+    background-color: #04070e;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-ruqaa {
+  font-family: var(--font-ruqaa);
+}
+
+.font-arabic {
+  font-family: var(--font-sans);
+}
+
+/* =========================================================================
+   NOCTURNE 1440x900 HERO SLIDER ARCHITECTURE
+   Exact design-frame scaling (--u, --ox, --oy, --nu), edge fades, mirrored
+   side wings, MAGI-2 video alignment & seam blend, motion-smear ghosts.
+   ========================================================================= */
+
+.nocturne-hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: #04070e;
+  --u: 1px;
+  --ox: 0px;
+  --oy: 0px;
+  --nu: 1px;
+  --navInk: #ffffff;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.nocturne-slide {
+  position: absolute;
+  inset: 0;
+  background: var(--stage);
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  z-index: 0;
+  will-change: opacity;
+}
+
+.nocturne-slide.is-on {
+  visibility: visible;
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Art container inside 1440x900 design frame */
+.nocturne-art {
+  position: absolute;
+  left: var(--ox);
+  top: var(--oy);
+  width: calc(1440 * var(--u));
+  height: calc(900 * var(--u));
+  overflow: hidden;
+  direction: ltr; /* Keep plate pixel geometry exact regardless of RTL page */
+}
+
+.nocturne-art::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 3;
+  pointer-events: none;
+  --mx: 0%;
+  --my: 0%;
+  --mb: var(--my);
+  background:
+    linear-gradient(90deg, var(--stage) 0%, transparent var(--mx)),
+    linear-gradient(270deg, var(--stage) 0%, transparent var(--mx)),
+    linear-gradient(180deg, var(--stage) 0%, transparent var(--my)),
+    linear-gradient(0deg, var(--stage) 0%, transparent var(--mb));
+}
+
+.nocturne-hero.gx .nocturne-art::after {
+  --mx: 7%;
+}
+
+.nocturne-hero.gy .nocturne-art::after {
+  --my: 6%;
+}
+
+.nocturne-hero.sm .nocturne-art::after {
+  --my: 9%;
+  --mb: 24%;
+}
+
+.nocturne-mv {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
+}
+
+.nocturne-mv > img.plate {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2048 / 1280;
+  object-fit: cover;
+  object-position: 50% 0;
+  pointer-events: none;
+}
+
+.nocturne-mv > i.mir {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--img) 50% 0 / 100% auto no-repeat;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+
+.nocturne-mv > i.mir.l {
+  right: 100%;
+}
+
+.nocturne-mv > i.mir.r {
+  left: 100%;
+}
+
+/* Entrance clip box: top 16:9 (90% of 16:10 frame) */
+.nocturne-vid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 90%;
+  transform: translateY(var(--vy)) scale(var(--vs));
+  transform-origin: 50% 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.nocturne-vid.on {
+  opacity: 1;
+}
+
+.nocturne-vid > img.pre,
+.nocturne-vid > video,
+.nocturne-vid > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.nocturne-vid > img.pre {
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.nocturne-vid > video {
+  object-fit: fill;
+  opacity: 0;
+}
+
+.nocturne-vid > video.on {
+  opacity: 1;
+}
+
+.nocturne-mv > i.seam {
+  position: absolute;
+  inset: 0;
+  background: var(--img) 0 0 / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent 77.4%, #000 90%);
+  mask-image: linear-gradient(180deg, transparent 77.4%, #000 90%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Ghost plate clones during motion-smear switch */
+.nocturne-art > .nocturne-mv.ghost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Copy block inside 1440x900 design frame */
+.nocturne-copy {
+  position: absolute;
+  left: calc(var(--ox) + 320 * var(--u));
+  top: calc(var(--oy) + 478 * var(--u));
+  width: calc(801 * var(--u));
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--ink);
+  will-change: transform, opacity;
+  direction: rtl;
+}
+
+.nocturne-copy.ghost {
+  pointer-events: none;
+  user-select: none;
+}
+
+.nocturne-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(40 * var(--u));
+  padding: 0 calc(22 * var(--u));
+  border: calc(1.5 * var(--u)) solid var(--pill);
+  border-radius: 999px;
+  color: var(--pill);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: calc(14 * var(--u));
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.nocturne-headline {
+  margin: calc(10 * var(--u)) 0 0;
+  font-family: var(--font-ruqaa);
+  font-weight: 700;
+  font-size: calc(78 * var(--u));
+  line-height: calc(74 * var(--u));
+  color: var(--ink);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.25);
+}
+
+.nocturne-headline span {
+  display: block;
+  white-space: nowrap;
+}
+
+.nocturne-body {
+  margin: calc(14 * var(--u)) 0 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: calc(16.5 * var(--u));
+  line-height: calc(26 * var(--u));
+  color: var(--muted);
+}
+
+.nocturne-body span {
+  display: block;
+}
+
+.nocturne-actions {
+  margin-top: calc(20 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(15 * var(--u));
+}
+
+.nocturne-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(164 * var(--u));
+  height: calc(46 * var(--u));
+  padding: 0 calc(24 * var(--u));
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: calc(14.5 * var(--u));
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.25s ease, background-color 0.25s ease;
+}
+
+.nocturne-btn:hover {
+  transform: translateY(-2px);
+}
+
+.nocturne-btn:active {
+  transform: translateY(0);
+}
+
+.nocturne-btn.fill {
+  background: var(--fill);
+  color: var(--fillInk);
+  border: calc(1.5 * var(--u)) solid var(--fill);
+}
+
+.nocturne-btn.line {
+  background: transparent;
+  border: calc(1.6 * var(--u)) solid var(--line);
+  color: var(--lineInk);
+}
+
+/* Fixed arrows on hero */
+.nocturne-arrow {
+  position: absolute;
+  top: calc(var(--oy) + 367 * var(--u));
+  width: max(36px, calc(46 * var(--u)));
+  height: max(36px, calc(46 * var(--u)));
+  border-radius: 999px;
+  background: #fafafa;
+  color: #0b0f18;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 6;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.2s ease;
+}
+
+.nocturne-arrow:hover {
+  transform: scale(1.06);
+}
+
+.nocturne-arrow.prev {
+  left: max(12px, calc(20 * var(--nu)));
+}
+
+.nocturne-arrow.next {
+  right: max(12px, calc(20 * var(--nu)));
+}
+
+/* Bottom dashes */
+.nocturne-dashes {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(var(--oy) + 846 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  z-index: 6;
+  direction: rtl;
+}
+
+.nocturne-dash {
+  position: relative;
+  width: calc(46 * var(--u));
+  height: max(3px, calc(4 * var(--u)));
+  border: none;
+  border-radius: 999px;
+  padding: 0;
+  background: var(--navInk);
+  opacity: 0.32;
+  cursor: pointer;
+  transition: opacity 0.45s ease, background-color 0.45s ease, transform 0.25s ease;
+}
+
+.nocturne-dash::before {
+  content: "";
+  position: absolute;
+  inset: -10px -4px;
+}
+
+.nocturne-dash[aria-selected="true"] {
+  opacity: 1;
+}
+
+/* Flying can element */
+.nocturne-fly {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  border-radius: 13% / 4.2%;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.32));
+  will-change: transform, opacity;
+}
+
+/* Cart count badge */
+.cart-badge {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  height: 19px;
+  min-width: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #fbf7f1;
+  color: #16100a;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 19px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small / mobile / portrait layout (.sm) */
+.nocturne-hero.sm .nocturne-copy {
+  left: 16px;
+  right: 16px;
+  width: auto;
+  top: calc(var(--oy) + 495 * var(--u));
+}
+
+.nocturne-hero.sm .nocturne-pill {
+  height: 32px;
+  font-size: 12.5px;
+  padding: 0 16px;
+  border-width: 1.4px;
+}
+
+.nocturne-hero.sm .nocturne-headline {
+  font-size: min(64px, 11.5vw);
+  line-height: 0.96;
+  margin-top: 12px;
+}
+
+.nocturne-hero.sm .nocturne-body {
+  font-size: 14.5px;
+  line-height: 22px;
+  max-width: 30em;
+  margin-top: 10px;
+}
+
+.nocturne-hero.sm .nocturne-body span {
+  display: inline;
+}
+
+.nocturne-hero.sm .nocturne-body span + span::before {
+  content: " ";
+}
+
+.nocturne-hero.sm .nocturne-actions {
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.nocturne-hero.sm .nocturne-btn {
+  min-width: auto;
+  height: 42px;
+  padding: 0 22px;
+  font-size: 14px;
+  border-width: 1.4px;
+}
+
+.nocturne-hero.sm .nocturne-dashes {
+  top: auto;
+  bottom: 24px;
+  gap: 7px;
+}
+
+.nocturne-hero.sm .nocturne-dash {
+  width: 34px;
+  height: 3px;
+}
+
+.nocturne-hero.sm .nocturne-arrow {
+  width: 40px;
+  height: 40px;
+  top: calc(var(--oy) + 300 * var(--u));
+}
+
+.nocturne-hero.sm .nocturne-arrow.prev {
+  left: 12px;
+}
+
+.nocturne-hero.sm .nocturne-arrow.next {
+  right: 12px;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .nocturne-hero *,
+  .nocturne-hero *::before,
+  .nocturne-hero *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #04070e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(207, 158, 97, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(207, 158, 97, 0.5);
+}
